@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>IsiZulu Corpus Prototype</title>
+</head>
+<body>
+    <header>
+        <h1 data-en="IsiZulu Corpus" data-zu="IsiZulu Corpus">IsiZulu Corpus</h1>
+        <div class="language-switcher">
+            <button id="lang-en" class="lang-btn active">English</button>
+            <button id="lang-zu" class="lang-btn">isiZulu</button>
+        </div>
+    </header>
+    <nav>
+        <a href="#" class="nav-link active" data-page="home" data-en="Home" data-zu="Home">Home</a>
+        <a href="#" class="nav-link" data-page="frequency" data-en="Frequency" data-zu="Frequency">Frequency</a>
+        <a href="#" class="nav-link" data-page="context" data-en="Context" data-zu="Context">Context</a>
+        <a href="#" class="nav-link" data-page="upload" data-en="Import Text" data-zu="Import Text">Import Text</a>
+        <a href="#" class="nav-link hidden" data-page="document" id="document-nav-link" data-en="Document" data-zu="Document">Document</a>
+    </nav>
+
+    <main>
+        <!-- Home Page (Search) -->
+        <div id="home-page" class="page">
+            <div class="search-container">
+                <h2 data-en="Search for a word in the language corpus" data-zu="Sesha igama esiqoqweni solimi">Search for a word in the language corpus</h2>
+                <p data-en="(Search for a word in the corpus)" data-zu="(Sesha igama esiqoqweni)">(Search for a word in the corpus)</p>
+                
+                <form id="search-form">
+                    <input type="text" id="search-input" placeholder="Search..." data-en-placeholder="Search..." data-zu-placeholder="Sesha..." required>
+                    <button type="submit" id="search-btn" data-en="Search" data-zu="Sesha">Search</button>
+                </form>
+                
+                <div class="corpus-info">
+                    <h3 data-en="About This Corpus" data-zu="Mayelana Nalesi Siqoqo">About This Corpus</h3>
+                    <p data-en="The corpus contains:" data-zu="Isiqqoqo siqukethe:">The corpus contains:</p>
+                    <ul id="corpus-stats">
+                        <li data-en="Loading statistics..." data-zu="Ilayisha izibalo...">Loading statistics...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frequency Page -->
+        <div id="frequency-page" class="page hidden">
+            <div class="results-container">
+                <h2 data-en="Word Frequency:" data-zu="Amandla walegama:">Word Frequency: <span id="current-keyword" class="keyword"></span></h2>
+                
+                <div class="frequency-result">
+                    <p data-en="This word appears" data-zu="Leli gama livela">This word appears 
+                    <strong id="frequency-count">0</strong> 
+                    <span data-en="times in the entire corpus." data-zu="izikhathi esiqoqweni sonke.">times in the entire corpus.</span></p>
+                </div>
+                
+                <div class="top-words">
+                    <h3 data-en="Most frequent words in the corpus:" data-zu="Amagama avame ukubonakala esiqoqweni:">Most frequent words in the corpus:</h3>
+                    <ol id="top-words-list"></ol>
+                </div>
+                
+                <button id="view-context-btn" class="btn" data-en="View how this word is used" data-zu="Bona ukuthi leli gama lisetshenziswa kanjani">
+                    View how this word is used
+                </button>
+            </div>
+        </div>
+
+        <!-- Context Page -->
+        <div id="context-page" class="page hidden">
+            <div class="context-container">
+                <h2 data-en="Usage of the word:" data-zu="Ukusetshenziswa kwegama:">Usage of the word: <span id="context-keyword" class="keyword"></span></h2>
+                
+                <div id="context-examples" class="context-examples">
+                    <p data-en="Loading context examples..." data-zu="Ilayisha izibonelo zomongo...">Loading context examples...</p>
+                </div>
+                
+                <button id="back-to-frequency" class="btn" data-en="Back to Frequency" data-zu="Emuva Kumandla">Back to Frequency</button>
+            </div>
+        </div>
+
+        <!-- Document View Page -->
+        <div id="document-page" class="page hidden">
+            <div class="document-container">
+                <button id="back-to-context" class="btn" data-en="Back to Context" data-zu="Emuva Kumongo">Back to Context</button>
+                <h2 id="document-title"></h2>
+                <div class="document-meta">
+                    <span id="document-genre"></span> • <span id="document-source"></span>
+                </div>
+                <div id="document-content" class="document-content">
+                    <p data-en="Loading document..." data-zu="Ilayisha umbhalo...">Loading document...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Page -->
+        <div id="upload-page" class="page hidden">
+            <div class="upload-container">
+                <h2 data-en="Upload a New Document" data-zu="Layisha Umbhalo Omusha">Upload a New Document</h2>
+                <p data-en="(Upload a new document to the corpus)" data-zu="(Layisha umbhalo omusha esiqoqweni)">(Upload a new document to the corpus)</p>
+                
+                <form id="upload-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="document-title" data-en="Title:" data-zu="Isihloko:">Title:</label>
+                        <input type="text" id="document-title" data-en-placeholder="Enter document title" data-zu-placeholder="Faka isihloko sombhalo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="document-genre" data-en="Genre:" data-zu="Uhlobo:">Genre:</label>
+                        <select id="document-genre" required>
+                            <option value="" data-en="Choose a genre" data-zu="Khetha uhlobo">Choose a genre</option>
+                            <option value="news" data-en="News" data-zu="Izindaba">News</option>
+                            <option value="literature" data-en="Literature" data-zu="Izincwadi">Literature</option>
+                            <option value="conversation" data-en="Conversation" data-zu="Izingxoxo">Conversation</option>
+                            <option value="other" data-en="Other" data-zu="Okunye">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="document-source" data-en="Source:" data-zu="Umthombo:">Source:</label>
+                        <input type="text" id="document-source" data-en-placeholder="Enter document source" data-zu-placeholder="Faka umthombo wombhalo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="document-file" data-en="File:" data-zu="Ifayela:">File:</label>
+                        <input type="file" id="document-file" accept=".txt,.doc,.docx,.pdf" required>
+                        <small data-en="File can be .txt, .doc, .docx, or .pdf" data-zu="Ifayela lingaba .txt, .doc, .docx, noma .pdf">File can be .txt, .doc, .docx, or .pdf</small>
+                    </div>
+                    
+                    <button type="submit" id="upload-btn" data-en="Upload" data-zu="Layisha">Upload</button>
+                </form>
+                
+                <div id="upload-status" class="status-message"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p data-en="IsiZulu Corpus © 2025" data-zu="IsiZulu Corpus © 2025">IsiZulu Corpus © 2025</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
